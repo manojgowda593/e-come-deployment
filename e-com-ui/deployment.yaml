@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+  namespace: e-com
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ui
+  template:
+    metadata:
+      labels:
+        app: ui
+    spec:
+      containers:
+      - name: e-com-ui
+        image: 669890406777.dkr.ecr.ap-south-1.amazonaws.com/e-com:latest
+        ports:
+        - containerPort: 8080

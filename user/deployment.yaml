@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user
+  namespace: e-com
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user
+  template:
+    metadata:
+      labels:
+        app: user
+    spec:
+      containers:
+      - name: user
+        image: 669890406777.dkr.ecr.ap-south-1.amazonaws.com/user:latest
+        ports:
+        - containerPort: 8001
